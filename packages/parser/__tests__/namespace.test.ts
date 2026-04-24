@@ -68,12 +68,16 @@ describe('extract namespace', () => {
         `)
 
     expect(result.css).toMatchInlineSnapshot(`
-          "@layer recipes {
-            .card--rounded_true {
-              border-radius: 0.375rem;
+      "@layer recipes {
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+          .card--rounded_true {
+            border-radius: 0.375rem;
+      }
           }
-          }"
-        `)
+      }"
+    `)
   })
 
   test('TS namespaces - css', () => {

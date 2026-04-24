@@ -182,6 +182,8 @@ describe('sort style rules', () => {
 
     expect(sheet.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .btn {
             outline: var(--borders-none);
@@ -204,21 +206,23 @@ describe('sort style rules', () => {
           .btn:is(:hover, [data-hover]):is(:disabled, [disabled], [data-disabled], [aria-disabled=true]) {
             background: initial;
       }
-      }
+          }
 
-        .btn--size_sm {
-          font-size: 1px;
-      }
-
-        .btn--size_sm:is(:hover, [data-hover]) {
-          font-size: 2px;
-      }
-
-        @media screen and (min-width: 40rem) {
+        @layer _variants {
           .btn--size_sm {
-            font-size: 3px;
+            font-size: 1px;
+      }
+
+          .btn--size_sm:is(:hover, [data-hover]) {
+            font-size: 2px;
+      }
+
+          @media screen and (min-width: 40rem) {
+            .btn--size_sm {
+              font-size: 3px;
       }
       }
+          }
       }"
     `)
 
@@ -230,6 +234,8 @@ describe('sort style rules', () => {
 
     expect(sheet2.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .btn {
             outline: var(--borders-none);
@@ -252,32 +258,34 @@ describe('sort style rules', () => {
           .btn:is(:hover, [data-hover]):is(:disabled, [disabled], [data-disabled], [aria-disabled=true]) {
             background: initial;
       }
-      }
+          }
 
-        .btn--size_sm {
-          font-size: 1px;
-      }
-
-        .btn--size_sm:is(:hover, [data-hover]) {
-          font-size: 2px;
-      }
-
-        .btn--size_md {
-          font-size: 2.1px;
-      }
-
-        .btn--size_md:is(:focus, [data-focus]) {
-          font-size: 2.2px;
-      }
-
-        @media screen and (min-width: 40rem) {
+        @layer _variants {
           .btn--size_sm {
-            font-size: 3px;
+            font-size: 1px;
       }
+
+          .btn--size_sm:is(:hover, [data-hover]) {
+            font-size: 2px;
+      }
+
           .btn--size_md {
-            font-size: 3.3px;
+            font-size: 2.1px;
+      }
+
+          .btn--size_md:is(:focus, [data-focus]) {
+            font-size: 2.2px;
+      }
+
+          @media screen and (min-width: 40rem) {
+            .btn--size_sm {
+              font-size: 3px;
+      }
+            .btn--size_md {
+              font-size: 3.3px;
       }
       }
+          }
       }"
     `)
   })

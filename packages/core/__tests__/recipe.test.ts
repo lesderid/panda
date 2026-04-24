@@ -6,6 +6,8 @@ describe('recipe ruleset', () => {
   test('should work with basic', () => {
     expect(processRecipe('textStyle', { size: 'h1' })).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .textStyle {
             font-family: var(--fonts-mono);
@@ -15,18 +17,22 @@ describe('recipe ruleset', () => {
             border-inline-start-width: 20px;
             border-inline-end-width: 0px;
       }
-      }
+          }
 
-        .textStyle--size_h1 {
-          font-size: 5rem;
-          line-height: 1em;
-          font-weight: 800;
+        @layer _variants {
+          .textStyle--size_h1 {
+            font-size: 5rem;
+            line-height: 1em;
+            font-weight: 800;
       }
+          }
       }"
     `)
 
     expect(processRecipe('textStyle', {})).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .textStyle {
             font-family: var(--fonts-mono);
@@ -42,6 +48,8 @@ describe('recipe ruleset', () => {
 
     expect(processRecipe('textStyle', { size: { base: 'h1', md: 'h2' } })).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .textStyle {
             font-family: var(--fonts-mono);
@@ -51,22 +59,24 @@ describe('recipe ruleset', () => {
             border-inline-start-width: 20px;
             border-inline-end-width: 0px;
       }
+          }
+
+        @layer _variants {
+          .textStyle--size_h1 {
+            font-size: 5rem;
+            line-height: 1em;
+            font-weight: 800;
       }
 
-        .textStyle--size_h1 {
-          font-size: 5rem;
-          line-height: 1em;
-          font-weight: 800;
-      }
-
-        @media screen and (min-width: 48rem) {
-          .md\\:textStyle--size_h2 {
-            font-size: 3rem;
-            line-height: 1.2em;
-            font-weight: 700;
-            letter-spacing: -0.03em;
+          @media screen and (min-width: 48rem) {
+            .md\\:textStyle--size_h2 {
+              font-size: 3rem;
+              line-height: 1.2em;
+              font-weight: 700;
+              letter-spacing: -0.03em;
       }
       }
+          }
       }"
     `)
   })
@@ -74,6 +84,8 @@ describe('recipe ruleset', () => {
   test('should work with complex selectors', () => {
     expect(processRecipe('tooltipStyle', {})).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           [data-theme=dark] .tooltipStyle[data-tooltip],.dark .tooltipStyle[data-tooltip],.tooltipStyle[data-tooltip].dark,.tooltipStyle[data-tooltip][data-theme=dark],[data-theme=dark] .tooltipStyle [data-tooltip],.dark .tooltipStyle [data-tooltip],.tooltipStyle [data-tooltip].dark,.tooltipStyle [data-tooltip][data-theme=dark] {
             color: red;
@@ -186,6 +198,8 @@ describe('recipe ruleset', () => {
 
     expect(processRecipe('buttonStyle', { variant: 'solid' })).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -198,33 +212,37 @@ describe('recipe ruleset', () => {
             font-size: var(--font-sizes-3xl);
             color: var(--colors-white);
       }
+          }
+
+        @layer _variants {
+          .buttonStyle--size_md {
+            padding: 0 0.75rem;
+            height: 3rem;
+            min-width: 3rem;
       }
 
-        .buttonStyle--size_md {
-          padding: 0 0.75rem;
-          height: 3rem;
-          min-width: 3rem;
+          .buttonStyle--variant_solid {
+            background-color: blue;
+            color: var(--colors-white);
       }
 
-        .buttonStyle--variant_solid {
-          background-color: blue;
-          color: var(--colors-white);
+          .buttonStyle--variant_solid[data-disabled] {
+            background-color: gray;
+            color: var(--colors-black);
+            font-size: var(--font-sizes-2xl);
       }
 
-        .buttonStyle--variant_solid[data-disabled] {
-          background-color: gray;
-          color: var(--colors-black);
-          font-size: var(--font-sizes-2xl);
+          .buttonStyle--variant_solid:is(:hover, [data-hover]) {
+            background-color: darkblue;
       }
-
-        .buttonStyle--variant_solid:is(:hover, [data-hover]) {
-          background-color: darkblue;
-      }
+          }
       }"
     `)
 
     expect(processRecipe('buttonStyle', { variant: { base: 'solid', lg: 'outline' } })).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -237,47 +255,49 @@ describe('recipe ruleset', () => {
             font-size: var(--font-sizes-3xl);
             color: var(--colors-white);
       }
+          }
+
+        @layer _variants {
+          .buttonStyle--size_md {
+            padding: 0 0.75rem;
+            height: 3rem;
+            min-width: 3rem;
       }
 
-        .buttonStyle--size_md {
-          padding: 0 0.75rem;
-          height: 3rem;
-          min-width: 3rem;
-      }
-
-        .buttonStyle--variant_solid {
-          background-color: blue;
-          color: var(--colors-white);
-      }
-
-        .buttonStyle--variant_solid[data-disabled] {
-          background-color: gray;
-          color: var(--colors-black);
-          font-size: var(--font-sizes-2xl);
-      }
-
-        .buttonStyle--variant_solid:is(:hover, [data-hover]) {
-          background-color: darkblue;
-      }
-
-        @media screen and (min-width: 64rem) {
-          .lg\\:buttonStyle--variant_outline {
-            border: 1px solid blue;
-            background-color: var(--colors-transparent);
-            color: blue;
-      }
-
-          .lg\\:buttonStyle--variant_outline[data-disabled] {
-            border: 1px solid gray;
-            background-color: var(--colors-transparent);
-            color: gray;
-      }
-
-          .lg\\:buttonStyle--variant_outline:is(:hover, [data-hover]) {
+          .buttonStyle--variant_solid {
             background-color: blue;
             color: var(--colors-white);
       }
+
+          .buttonStyle--variant_solid[data-disabled] {
+            background-color: gray;
+            color: var(--colors-black);
+            font-size: var(--font-sizes-2xl);
       }
+
+          .buttonStyle--variant_solid:is(:hover, [data-hover]) {
+            background-color: darkblue;
+      }
+
+          @media screen and (min-width: 64rem) {
+            .lg\\:buttonStyle--variant_outline {
+              border: 1px solid blue;
+              background-color: var(--colors-transparent);
+              color: blue;
+      }
+
+            .lg\\:buttonStyle--variant_outline[data-disabled] {
+              border: 1px solid gray;
+              background-color: var(--colors-transparent);
+              color: gray;
+      }
+
+            .lg\\:buttonStyle--variant_outline:is(:hover, [data-hover]) {
+              background-color: blue;
+              color: var(--colors-white);
+      }
+      }
+          }
       }"
     `)
   })
@@ -318,9 +338,13 @@ describe('recipe ruleset', () => {
         ?.toCss(),
     ).toMatchInlineSnapshot(`
       "@layer recipes {
-        .buttonCompoundStyle--compound_0:is(:active, [data-active]) {
-          background: var(--colors-teal-50);
+        @layer _base, _variants, _compound;
+
+        @layer _compound {
+          .buttonCompoundStyle--compound_0:is(:active, [data-active]) {
+            background: var(--colors-teal-50);
       }
+          }
       }"
     `)
   })
@@ -361,17 +385,21 @@ describe('recipe ruleset', () => {
         ?.toCss(),
     ).toMatchInlineSnapshot(`
       "@layer recipes {
-        .multiCompound--compound_0 {
-          color: var(--colors-red-500);
+        @layer _base, _variants, _compound;
+
+        @layer _compound {
+          .multiCompound--compound_0 {
+            color: var(--colors-red-500);
       }
 
-        .multiCompound--compound_1 {
-          border-width: 1px;
+          .multiCompound--compound_1 {
+            border-width: 1px;
       }
 
-        .multiCompound--compound_2 {
-          font-weight: var(--font-weights-bold);
+          .multiCompound--compound_2 {
+            font-weight: var(--font-weights-bold);
       }
+          }
       }"
     `)
   })
@@ -409,9 +437,13 @@ describe('recipe ruleset', () => {
         ?.toCss(),
     ).toMatchInlineSnapshot(`
       "@layer recipes {
-        .partialMatch--compound_0 {
-          color: var(--colors-red-500);
+        @layer _base, _variants, _compound;
+
+        @layer _compound {
+          .partialMatch--compound_0 {
+            color: var(--colors-red-500);
       }
+          }
       }"
     `)
   })
@@ -444,9 +476,13 @@ describe('recipe ruleset', () => {
         ?.toCss(),
     ).toMatchInlineSnapshot(`
       "@layer recipes {
-        .arrayCompound--compound_0 {
-          color: var(--colors-red-500);
+        @layer _base, _variants, _compound;
+
+        @layer _compound {
+          .arrayCompound--compound_0 {
+            color: var(--colors-red-500);
       }
+          }
       }"
     `)
   })
@@ -482,14 +518,18 @@ describe('recipe ruleset', () => {
         .recipe('card', { size: 'lg', emphasis: 'high' })
         ?.toCss(),
     ).toMatchInlineSnapshot(`
-      "@layer recipes.slots {
-        .card__root--compound_0 {
-          padding: var(--spacing-4);
+      "@layer recipes {
+        @layer _base, _variants, _compound;
+
+        @layer _compound {
+          .card__root--compound_0 {
+            padding: var(--spacing-4);
       }
 
-        .card__title--compound_0 {
-          font-size: var(--font-sizes-2xl);
+          .card__title--compound_0 {
+            font-size: var(--font-sizes-2xl);
       }
+          }
       }"
     `)
   })

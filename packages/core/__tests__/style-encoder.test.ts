@@ -455,6 +455,8 @@ describe('style encoder', () => {
     // https://github.com/chakra-ui/panda/pull/1544/commits/845c80b643835187b8b2eb71e30648254c510fa9#diff-7d68ca7544b231a589614aba6161eb58fbe12f599544f40b6419e5eb5988729aR158-R176
     expect(result.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .btn {
             outline: var(--borders-none);
@@ -573,6 +575,8 @@ describe('style encoder', () => {
 
     expect(result.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .navbar[data-part="blur"] {
             box-shadow: 0 2px 4px rgba(0,0,0,.02),0 1px 0 rgba(0,0,0,.06);
@@ -749,6 +753,7 @@ describe('style encoder', () => {
           ],
           "recipes": {
             "badge": [
+              "__compound]___[value:0]___[recipe:badge",
               "size]___[value:sm]___[recipe:badge",
               "raised]___[value:true]___[recipe:badge",
             ],

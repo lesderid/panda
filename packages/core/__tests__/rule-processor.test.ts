@@ -429,6 +429,8 @@ describe('rule processor', () => {
     `)
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -441,36 +443,38 @@ describe('rule processor', () => {
             font-size: var(--font-sizes-3xl);
             color: var(--colors-white);
       }
+          }
+
+        @layer _variants {
+          .buttonStyle--size_sm {
+            padding: 0 0.5rem;
+            height: 2.5rem;
+            min-width: 2.5rem;
       }
 
-        .buttonStyle--size_sm {
-          padding: 0 0.5rem;
-          height: 2.5rem;
-          min-width: 2.5rem;
+          .buttonStyle--variant_solid {
+            background-color: blue;
+            color: var(--colors-white);
       }
 
-        .buttonStyle--variant_solid {
-          background-color: blue;
-          color: var(--colors-white);
+          .buttonStyle--variant_solid[data-disabled] {
+            background-color: gray;
+            color: var(--colors-black);
+            font-size: var(--font-sizes-2xl);
       }
 
-        .buttonStyle--variant_solid[data-disabled] {
-          background-color: gray;
-          color: var(--colors-black);
-          font-size: var(--font-sizes-2xl);
+          .buttonStyle--variant_solid:is(:hover, [data-hover]) {
+            background-color: darkblue;
       }
 
-        .buttonStyle--variant_solid:is(:hover, [data-hover]) {
-          background-color: darkblue;
-      }
-
-        @media screen and (min-width: 48rem) {
-          .md\\:buttonStyle--size_md {
-            padding: 0 0.75rem;
-            height: 3rem;
-            min-width: 3rem;
+          @media screen and (min-width: 48rem) {
+            .md\\:buttonStyle--size_md {
+              padding: 0 0.75rem;
+              height: 3rem;
+              min-width: 3rem;
       }
       }
+          }
       }"
     `)
   })
@@ -675,7 +679,36 @@ describe('rule processor', () => {
       ]
     `)
     expect(result.css).toMatchInlineSnapshot(`
-      "@layer recipes.slots {
+      "@layer recipes {
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+          .checkbox__control--size_sm {
+            font-size: 2rem;
+            font-weight: var(--font-weights-bold);
+            width: var(--sizes-8);
+            height: var(--sizes-8);
+      }
+
+          .checkbox__label--size_sm {
+            font-size: var(--font-sizes-sm);
+      }
+
+          @media screen and (min-width: 48rem) {
+            .md\\:checkbox__control--size_md {
+              width: var(--sizes-10);
+              height: var(--sizes-10);
+      }
+            .md\\:checkbox__label--size_md {
+              font-size: var(--font-sizes-md);
+      }
+      }
+          }
+      }
+
+      @layer recipes.slots {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .checkbox__root {
             gap: var(--spacing-2);
@@ -691,28 +724,7 @@ describe('rule processor', () => {
           .checkbox__label {
             margin-inline-start: var(--spacing-2);
       }
-      }
-
-        .checkbox__control--size_sm {
-          font-size: 2rem;
-          font-weight: var(--font-weights-bold);
-          width: var(--sizes-8);
-          height: var(--sizes-8);
-      }
-
-        .checkbox__label--size_sm {
-          font-size: var(--font-sizes-sm);
-      }
-
-        @media screen and (min-width: 48rem) {
-          .md\\:checkbox__control--size_md {
-            width: var(--sizes-10);
-            height: var(--sizes-10);
-      }
-          .md\\:checkbox__label--size_md {
-            font-size: var(--font-sizes-md);
-      }
-      }
+          }
       }"
     `)
   })
@@ -850,6 +862,8 @@ describe('rule processor', () => {
     `)
     expect(result.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .btn {
             outline: var(--borders-none);
@@ -929,6 +943,8 @@ describe('rule processor', () => {
 
     expect(processor.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .btn {
             outline: var(--borders-none);
@@ -1018,6 +1034,8 @@ describe('rule processor', () => {
 
     expect(processor.toCss()).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -1030,11 +1048,13 @@ describe('rule processor', () => {
             font-size: var(--font-sizes-3xl);
             color: var(--colors-white);
       }
-      }
+          }
 
-        .variant_solid {
-          variant: solid;
+        @layer _variants {
+          .variant_solid {
+            variant: solid;
       }
+          }
       }"
     `)
 
@@ -1065,7 +1085,25 @@ describe('rule processor', () => {
 
     step3.decoder.collect(step3.encoder)
     expect(step3.toCss()).toMatchInlineSnapshot(`
-      "@layer recipes.slots {
+      "@layer recipes {
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+
+          .checkbox__control--size_md {
+            width: var(--sizes-10);
+            height: var(--sizes-10);
+      }
+
+          .checkbox__label--size_md {
+            font-size: var(--font-sizes-md);
+      }
+      }
+      }
+
+      @layer recipes.slots {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .checkbox__root {
             gap: var(--spacing-2);
@@ -1081,15 +1119,6 @@ describe('rule processor', () => {
           .checkbox__label {
             margin-inline-start: var(--spacing-2);
       }
-      }
-
-        .checkbox__control--size_md {
-          width: var(--sizes-10);
-          height: var(--sizes-10);
-      }
-
-        .checkbox__label--size_md {
-          font-size: var(--font-sizes-md);
       }
       }
 

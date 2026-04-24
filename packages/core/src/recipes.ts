@@ -313,6 +313,7 @@ export class Recipes {
       if (variant === compoundVariantKey) {
         const propKey = this.getPropKey(name, variant, value)
         return {
+          layer: slot ? 'recipes_slots_compound' : 'recipes_compound',
           className: sharedState.classNames.get(propKey)!,
           styles: sharedState.styles.get(propKey) ?? {},
         }
@@ -321,6 +322,7 @@ export class Recipes {
       const propKey = this.getPropKey(name, variant, value)
 
       return {
+        layer: slot ? 'recipes_slots_variants' : 'recipes_variants',
         className: sharedState.classNames.get(propKey)!,
         styles: sharedState.styles.get(propKey) ?? {},
       }

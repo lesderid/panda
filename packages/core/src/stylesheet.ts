@@ -85,7 +85,7 @@ export class Stylesheet {
 
     decoder.recipes.forEach((recipeSet) => {
       recipeSet.forEach((recipe) => {
-        this.processCss(recipe.result, recipe.entry.slot ? 'recipes_slots' : 'recipes')
+        this.processCss(recipe.result, (recipe.layer as LayerName) ?? this.getRecipeLayer(recipe))
       })
     })
 
@@ -96,6 +96,10 @@ export class Stylesheet {
     })
   }
 
+  private getRecipeLayer = (recipe: { entry: { slot?: string } }): LayerName => {
+    return recipe.entry.slot ? 'recipes_slots_variants' : 'recipes_variants'
+  }
+
   /**
    * Process only the styles for a specific recipe from the decoder
    */
@@ -103,7 +107,7 @@ export class Stylesheet {
     const recipeSet = decoder.recipes.get(recipeName)
     if (recipeSet) {
       recipeSet.forEach((recipe) => {
-        this.processCss(recipe.result, recipe.entry.slot ? 'recipes_slots' : 'recipes')
+        this.processCss(recipe.result, (recipe.layer as LayerName) ?? this.getRecipeLayer(recipe))
       })
     }
 

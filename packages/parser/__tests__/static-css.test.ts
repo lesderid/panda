@@ -20,6 +20,8 @@ describe('static css', () => {
 
     expect(css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .textStyle {
             font-family: var(--fonts-mono);
@@ -29,13 +31,15 @@ describe('static css', () => {
             border-inline-start-width: 20px;
             border-inline-end-width: 0px;
       }
-      }
+          }
 
-        .textStyle--size_h1 {
-          font-size: 5rem;
-          line-height: 1em;
-          font-weight: 800;
+        @layer _variants {
+          .textStyle--size_h1 {
+            font-size: 5rem;
+            line-height: 1em;
+            font-weight: 800;
       }
+          }
       }"
     `)
   })
@@ -55,6 +59,8 @@ describe('static css', () => {
 
     expect(css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           [data-theme=dark] .tooltipStyle[data-tooltip],.dark .tooltipStyle[data-tooltip],.tooltipStyle[data-tooltip].dark,.tooltipStyle[data-tooltip][data-theme=dark],[data-theme=dark] .tooltipStyle [data-tooltip],.dark .tooltipStyle [data-tooltip],.tooltipStyle [data-tooltip].dark,.tooltipStyle [data-tooltip][data-theme=dark] {
             color: red;
@@ -112,7 +118,24 @@ describe('static css', () => {
     const css = ctx.getCss(sheet)
 
     expect(css).toMatchInlineSnapshot(`
-      "@layer recipes.slots {
+      "@layer recipes {
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+          .button__container--size_sm {
+            font-size: 5rem;
+            line-height: 1em;
+      }
+
+          .button__icon--size_sm {
+            font-size: 2rem;
+      }
+          }
+      }
+
+      @layer recipes.slots {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .button__container {
             font-family: var(--fonts-mono);
@@ -121,16 +144,7 @@ describe('static css', () => {
           .button__icon {
             font-size: 1.5rem;
       }
-      }
-
-        .button__container--size_sm {
-          font-size: 5rem;
-          line-height: 1em;
-      }
-
-        .button__icon--size_sm {
-          font-size: 2rem;
-      }
+          }
       }"
     `)
   })

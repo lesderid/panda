@@ -448,6 +448,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .pinkRecipe {
             color: var(--colors-pink-100);
@@ -462,16 +464,19 @@ describe('extract to css output pipeline', () => {
       }
       }
 
-        .pinkRecipe--variant_small,.greenRecipe--variant_small,.blueRecipe--variant_small {
-          font-size: var(--font-sizes-sm);
+        @layer _variants {
+
+          .pinkRecipe--variant_small,.greenRecipe--variant_small,.blueRecipe--variant_small {
+            font-size: var(--font-sizes-sm);
       }
 
-        .sizeRecipe--size_medium {
-          font-size: var(--font-sizes-md);
+          .sizeRecipe--size_medium {
+            font-size: var(--font-sizes-md);
       }
 
-        .bgRecipe--color_yellow {
-          background-color: var(--colors-yellow-100);
+          .bgRecipe--color_yellow {
+            background-color: var(--colors-yellow-100);
+      }
       }
       }
 
@@ -617,23 +622,27 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .pinkRecipe {
             color: var(--colors-pink-100);
       }
+          }
+
+        @layer _variants {
+          .pinkRecipe--variant_small {
+            font-size: var(--font-sizes-sm);
       }
 
-        .pinkRecipe--variant_small {
-          font-size: var(--font-sizes-sm);
+          .sizeRecipe--size_medium {
+            font-size: var(--font-sizes-md);
       }
 
-        .sizeRecipe--size_medium {
-          font-size: var(--font-sizes-md);
+          .bgRecipe--color_yellow {
+            background-color: var(--colors-yellow-100);
       }
-
-        .bgRecipe--color_yellow {
-          background-color: var(--colors-yellow-100);
-      }
+          }
       }"
     `)
   })
@@ -1746,33 +1755,39 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .button {
             font-size: var(--font-sizes-lg);
       }
       }
 
-        .button--size_md {
-          padding: var(--spacing-4);
-          border-radius: var(--radii-md);
+        @layer _variants {
+          .button--size_md {
+            padding: var(--spacing-4);
+            border-radius: var(--radii-md);
       }
 
-        .button--variant_danger {
-          color: var(--colors-white);
-          background-color: var(--colors-red-500);
+          .button--variant_danger {
+            color: var(--colors-white);
+            background-color: var(--colors-red-500);
       }
 
-        .button--compound_0 {
-          z-index: 100;
+          .anotherButton--spacing_sm {
+            padding: var(--spacing-2);
+            border-radius: var(--radii-sm);
       }
 
-        .anotherButton--spacing_sm {
-          padding: var(--spacing-2);
-          border-radius: var(--radii-sm);
+          .complexButton--color_blue {
+            color: var(--colors-blue-500);
+      }
       }
 
-        .complexButton--color_blue {
-          color: var(--colors-blue-500);
+        @layer _compound {
+          .button--compound_0 {
+            z-index: 100;
+      }
       }
       }
 
@@ -2168,6 +2183,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -2182,25 +2199,27 @@ describe('extract to css output pipeline', () => {
       }
       }
 
-        .buttonStyle--size_md {
-          padding: 0 0.75rem;
-          height: 3rem;
-          min-width: 3rem;
+        @layer _variants {
+          .buttonStyle--size_md {
+            padding: 0 0.75rem;
+            height: 3rem;
+            min-width: 3rem;
       }
 
-        .buttonStyle--variant_solid {
-          background-color: blue;
-          color: var(--colors-white);
+          .buttonStyle--variant_solid {
+            background-color: blue;
+            color: var(--colors-white);
       }
 
-        .buttonStyle--variant_solid[data-disabled] {
-          background-color: gray;
-          color: var(--colors-black);
-          font-size: var(--font-sizes-2xl);
+          .buttonStyle--variant_solid[data-disabled] {
+            background-color: gray;
+            color: var(--colors-black);
+            font-size: var(--font-sizes-2xl);
       }
 
-        .buttonStyle--variant_solid:is(:hover, [data-hover]) {
-          background-color: darkblue;
+          .buttonStyle--variant_solid:is(:hover, [data-hover]) {
+            background-color: darkblue;
+      }
       }
       }
 
@@ -2294,6 +2313,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -2308,25 +2329,27 @@ describe('extract to css output pipeline', () => {
       }
       }
 
-        .buttonStyle--size_md {
-          padding: 0 0.75rem;
-          height: 3rem;
-          min-width: 3rem;
+        @layer _variants {
+          .buttonStyle--size_md {
+            padding: 0 0.75rem;
+            height: 3rem;
+            min-width: 3rem;
       }
 
-        .buttonStyle--variant_solid {
-          background-color: blue;
-          color: var(--colors-white);
+          .buttonStyle--variant_solid {
+            background-color: blue;
+            color: var(--colors-white);
       }
 
-        .buttonStyle--variant_solid[data-disabled] {
-          background-color: gray;
-          color: var(--colors-black);
-          font-size: var(--font-sizes-2xl);
+          .buttonStyle--variant_solid[data-disabled] {
+            background-color: gray;
+            color: var(--colors-black);
+            font-size: var(--font-sizes-2xl);
       }
 
-        .buttonStyle--variant_solid:is(:hover, [data-hover]) {
-          background-color: darkblue;
+          .buttonStyle--variant_solid:is(:hover, [data-hover]) {
+            background-color: darkblue;
+      }
       }
       }
 
@@ -2600,6 +2623,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .button {
             background: var(--colors-red-900);
@@ -2607,16 +2632,18 @@ describe('extract to css output pipeline', () => {
       }
       }
 
-        .button--size_md {
-          border-radius: var(--radii-md);
+        @layer _variants {
+          .button--size_md {
+            border-radius: var(--radii-md);
       }
 
-        .button--variant_second {
-          background-color: var(--colors-red-500);
+          .button--variant_second {
+            background-color: var(--colors-red-500);
       }
 
-        .button--size_sm {
-          border-radius: var(--radii-sm);
+          .button--size_sm {
+            border-radius: var(--radii-sm);
+      }
       }
       }
 
@@ -2704,6 +2731,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .card {
             color: blue;
@@ -2716,10 +2745,12 @@ describe('extract to css output pipeline', () => {
       }
       }
 
-        .card--size_sm {
-          padding: var(--spacing-2);
-          margin: var(--spacing-4);
-          border-radius: var(--radii-sm);
+        @layer _variants {
+          .card--size_sm {
+            padding: var(--spacing-2);
+            margin: var(--spacing-4);
+            border-radius: var(--radii-sm);
+      }
       }
       }
 
@@ -3014,9 +3045,13 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
-        .card--rounded_true {
-          border-radius: 0.375rem;
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+          .card--rounded_true {
+            border-radius: 0.375rem;
       }
+          }
       }"
     `)
   })
@@ -3047,9 +3082,13 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
-        .card--rounded_true {
-          border-radius: 0.375rem;
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+          .card--rounded_true {
+            border-radius: 0.375rem;
       }
+          }
       }"
     `)
   })
@@ -3612,22 +3651,26 @@ describe('extract to css output pipeline', () => {
     `)
 
     expect(result.css).toMatchInlineSnapshot(`
-      "@layer recipes.slots {
-        .cta__heading--level_1 {
-          font-weight: bold;
-          font-size: 2px;
-          text-transform: uppercase;
-          color: green;
-          margin-bottom: 20px;
+      "@layer recipes {
+        @layer _base, _variants, _compound;
+
+        @layer _variants {
+          .cta__heading--level_1 {
+            font-weight: bold;
+            font-size: 2px;
+            text-transform: uppercase;
+            color: green;
+            margin-bottom: 20px;
       }
 
-        @media screen and (min-width: 30rem) {
-          .cta__heading--level_1 {
-            font-size: 40px;
-            color: red;
-            margin-bottom: 40px;
+          @media screen and (min-width: 30rem) {
+            .cta__heading--level_1 {
+              font-size: 40px;
+              color: red;
+              margin-bottom: 40px;
       }
       }
+          }
       }
 
       @layer utilities {
@@ -3643,7 +3686,7 @@ describe('extract to css output pipeline', () => {
               font-size: 40px;
       }
       }
-      }
+          }
       }"
     `)
   })
@@ -3922,6 +3965,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .testRecipe {
             display: flex;
@@ -3970,6 +4015,8 @@ describe('extract to css output pipeline', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes.slots {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .testSlotRecipe__root {
             display: flex;

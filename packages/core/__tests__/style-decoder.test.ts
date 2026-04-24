@@ -856,7 +856,7 @@ describe('style decoder', () => {
             "value": "sm",
           },
           "hash": "size]___[value:sm]___[recipe:buttonStyle",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".buttonStyle--size_sm": {
               "height": "2.5rem",
@@ -883,7 +883,7 @@ describe('style decoder', () => {
             "value": "md",
           },
           "hash": "size]___[value:md]___[cond:md]___[recipe:buttonStyle",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".md\\:buttonStyle--size_md": {
               "@media screen and (min-width: 48rem)": {
@@ -903,7 +903,7 @@ describe('style decoder', () => {
             "value": "solid",
           },
           "hash": "variant]___[value:solid]___[recipe:buttonStyle",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".buttonStyle--variant_solid": {
               "&:is(:hover, [data-hover])": {
@@ -1557,7 +1557,7 @@ describe('style decoder', () => {
             "value": "sm",
           },
           "hash": "size]___[value:sm]___[recipe:checkbox]___[slot:root",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".checkbox__root--size_sm": {},
           },
@@ -1572,7 +1572,7 @@ describe('style decoder', () => {
             "value": "sm",
           },
           "hash": "size]___[value:sm]___[recipe:checkbox]___[slot:control",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".checkbox__control--size_sm": {
               "fontSize": "2rem",
@@ -1592,7 +1592,7 @@ describe('style decoder', () => {
             "value": "sm",
           },
           "hash": "size]___[value:sm]___[recipe:checkbox]___[slot:label",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".checkbox__label--size_sm": {
               "fontSize": "var(--font-sizes-sm)",
@@ -1618,7 +1618,7 @@ describe('style decoder', () => {
             "value": "md",
           },
           "hash": "size]___[value:md]___[cond:md]___[recipe:checkbox]___[slot:root",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".md\\:checkbox__root--size_md": {
               "@media screen and (min-width: 48rem)": {},
@@ -1644,7 +1644,7 @@ describe('style decoder', () => {
             "value": "md",
           },
           "hash": "size]___[value:md]___[cond:md]___[recipe:checkbox]___[slot:control",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".md\\:checkbox__control--size_md": {
               "@media screen and (min-width: 48rem)": {
@@ -1673,7 +1673,7 @@ describe('style decoder', () => {
             "value": "md",
           },
           "hash": "size]___[value:md]___[cond:md]___[recipe:checkbox]___[slot:label",
-          "layer": undefined,
+          "layer": "recipes_variants",
           "result": {
             ".md\\:checkbox__label--size_md": {
               "@media screen and (min-width: 48rem)": {
@@ -2346,7 +2346,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:container]___[slot:root",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__root--size_md": {},
               },
@@ -2361,7 +2361,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:container]___[slot:control",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__control--size_md": {
                   "height": "var(--sizes-10)",
@@ -2379,7 +2379,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:container]___[slot:label",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__label--size_md": {
                   "fontSize": "var(--font-sizes-md)",
@@ -2396,7 +2396,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:control]___[slot:root",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__root--size_md": {},
               },
@@ -2411,7 +2411,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:control]___[slot:control",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__control--size_md": {
                   "height": "var(--sizes-10)",
@@ -2429,7 +2429,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:control]___[slot:label",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__label--size_md": {
                   "fontSize": "var(--font-sizes-md)",
@@ -2446,7 +2446,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:label]___[slot:root",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__root--size_md": {},
               },
@@ -2461,7 +2461,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:label]___[slot:control",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__control--size_md": {
                   "height": "var(--sizes-10)",
@@ -2479,7 +2479,7 @@ describe('style decoder', () => {
                 "value": "md",
               },
               "hash": "size]___[value:md]___[recipe:checkbox]___[slot:label]___[slot:label",
-              "layer": undefined,
+              "layer": "recipes_variants",
               "result": {
                 ".checkbox__label--size_md": {
                   "fontSize": "var(--font-sizes-md)",

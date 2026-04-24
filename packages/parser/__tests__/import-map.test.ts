@@ -217,6 +217,8 @@ describe('config.importMap', () => {
 
     expect(result.css).toMatchInlineSnapshot(`
       "@layer recipes {
+        @layer _base, _variants, _compound;
+
         @layer _base {
           .buttonStyle {
             display: inline-flex;
@@ -231,25 +233,27 @@ describe('config.importMap', () => {
       }
       }
 
-        .buttonStyle--size_md {
-          padding: 0 0.75rem;
-          height: 3rem;
-          min-width: 3rem;
+        @layer _variants {
+          .buttonStyle--size_md {
+            padding: 0 0.75rem;
+            height: 3rem;
+            min-width: 3rem;
       }
 
-        .buttonStyle--variant_solid {
-          background-color: blue;
-          color: var(--colors-white);
+          .buttonStyle--variant_solid {
+            background-color: blue;
+            color: var(--colors-white);
       }
 
-        .buttonStyle--variant_solid[data-disabled] {
-          background-color: gray;
-          color: var(--colors-black);
-          font-size: var(--font-sizes-2xl);
+          .buttonStyle--variant_solid[data-disabled] {
+            background-color: gray;
+            color: var(--colors-black);
+            font-size: var(--font-sizes-2xl);
       }
 
-        .buttonStyle--variant_solid:is(:hover, [data-hover]) {
-          background-color: darkblue;
+          .buttonStyle--variant_solid:is(:hover, [data-hover]) {
+            background-color: darkblue;
+      }
       }
       }
 

@@ -55,6 +55,8 @@ function textRecipe(variants: Record<string, any> = {}) {
 test('[recipe] direct nesting / recipe ruleset', () => {
   expect(textRecipe({ variant: 'sm' })).toMatchInlineSnapshot(`
     "@layer recipes {
+      @layer _base, _variants, _compound;
+
       @layer _base {
         .text {
           object-pos: center;
@@ -62,31 +64,35 @@ test('[recipe] direct nesting / recipe ruleset', () => {
           margin-bottom: var(--spacing-0);
           padding-top: var(--spacing-0);
     }
+        }
+
+      @layer _variants {
+        .text--variant_sm:disabled {
+          filter: unset;
+          margin-right: 40px;
     }
 
-      .text--variant_sm:disabled {
-        filter: unset;
-        margin-right: 40px;
+        .text--variant_sm:first-child {
+          margin-right: var(--spacing-4);
     }
 
-      .text--variant_sm:first-child {
-        margin-right: var(--spacing-4);
-    }
-
-      .text--variant_sm:first-child:hover {
-        color: var(--colors-red-200);
-    }
-
-      @media screen and (min-width: 48rem) {
         .text--variant_sm:first-child:hover {
-          color: var(--colors-gray-300);
+          color: var(--colors-red-200);
+    }
+
+        @media screen and (min-width: 48rem) {
+          .text--variant_sm:first-child:hover {
+            color: var(--colors-gray-300);
     }
     }
+        }
     }"
   `)
 
   expect(textRecipe({ variant: 'md' })).toMatchInlineSnapshot(`
     "@layer recipes {
+      @layer _base, _variants, _compound;
+
       @layer _base {
         .text {
           object-pos: center;
@@ -94,19 +100,21 @@ test('[recipe] direct nesting / recipe ruleset', () => {
           margin-bottom: var(--spacing-0);
           padding-top: var(--spacing-0);
     }
+        }
+
+      @layer _variants {
+        .text--variant_md:before {
+          --mb: var(--colors-gray-300);
+          left: var(--spacing-5);
+          border-bottom-right-radius: var(--radii-sm);
     }
 
-      .text--variant_md:before {
-        --mb: var(--colors-gray-300);
-        left: var(--spacing-5);
-        border-bottom-right-radius: var(--radii-sm);
+        .text--variant_md:after {
+          transform: scaleX(-1);
+          right: 90px;
+          border-bottom-right-radius: var(--radii-lg);
     }
-
-      .text--variant_md:after {
-        transform: scaleX(-1);
-        right: 90px;
-        border-bottom-right-radius: var(--radii-lg);
-    }
+        }
     }"
   `)
 })
